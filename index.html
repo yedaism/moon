@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>달밤의 암호</title>
 <meta name="robots" content="noindex"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark">
-<meta property="og:title" content="달밤의 암호"><meta property="og:description" content="둘이서 숨긴 숫자 맞히기"><meta property="og:image" content="https://yedaism.github.io/moon/og3.jpg">
+<meta property="og:title" content="달밤의 암호"><meta property="og:description" content="먼저 들키는 사람이 진다"><meta property="og:image" content="https://yedaism.github.io/moon/og3.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="달밤의 암호"><meta name="theme-color" content="#4a1a1e">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <link rel="preload" as="image" href="logo2.webp"><link rel="preload" as="image" href="wake3.jpg"><script src="fb.js" defer></script>
@@ -80,6 +80,9 @@ h1,.big{font-family:'Do Hyeon',serif;font-weight:700;margin:0;line-height:1.2}
 #co{position:absolute;inset:0;background:#1c060edb;z-index:700;cursor:pointer}#co p{position:absolute;margin:0;font-size:19px;line-height:1.5;color:#fff0d2}#co b{font-size:22px;font-weight:400;color:#ffd98c}.hi{z-index:710!important;pointer-events:none!important}
 #pad.n0 button{background:#1b1b38;color:#ffe6b0;box-shadow:inset 0 0 0 1.5px #6e6f9a}#pad.n1 button{background:#235a8b;color:#ffe6b0}#pad.n2 button{background:#f0d68e;color:#4a1a3a}#pad.n0 button:disabled,#pad.n1 button:disabled{color:#ffe6b055}#pad.n2 button:disabled{color:#4a1a3a66}
 .mode{display:flex;width:260px;margin:14px auto 0;background:#2b1030e0;border-radius:12px;padding:4px}.mode button{flex:1;min-height:42px;border-radius:9px;background:none;font-size:18px;padding:0;color:#e9c79a}.mode button[aria-pressed=true]{background:#fdeccb;color:#5e1c2c}.mode button:focus-visible{outline:3px solid #ffd58a}@media (max-height:480px){.mode{margin-top:10px}.hm .logo{grid-row:1/7!important}#box .hm .sc{margin-bottom:6px!important;font-size:32px!important}.hm .row{margin-top:10px}.sub{margin-top:10px}}
+.pick{display:flex;gap:14px;justify-content:center;width:280px;margin:0 auto}.pick button{position:relative;flex:1;min-width:0;background:#2b1030e0;border-radius:16px;padding:16px 6px 10px;display:flex;flex-direction:column;align-items:center;color:#fde8b4}.pick b,.bf{position:relative;display:block;width:72px;height:96px}.pick .fc,.bf .fc{position:absolute;inset:0;background:url(emo.webp) 0 0/700% 200%;filter:drop-shadow(2px 4px 4px #1c060ccc)}.pick button:active b{transform:translateY(3px)}.pick span{font-size:21px;margin-top:8px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.pick em{font-style:normal;font-size:15px;line-height:20px;height:20px;color:#ffd76a}.pick .on{box-shadow:inset 0 0 0 2px #ffc84a}.pick button:focus-visible{outline:3px solid #ffd58a;outline-offset:2px}#box .ask{margin:0 0 14px;font-size:19px}.lb .sub{width:280px}.bf{margin:0 auto 6px}#box .nmg h1{font-size:26px;line-height:1.35}.nmg .row .btn{min-width:110px}
+@media (max-height:740px) and (min-height:481px) and (max-width:599px){#ov.up{padding:12px 20px}#box .logo{width:min(230px,60vw);margin-bottom:16px!important}#box .hm .sc{margin-bottom:8px;font-size:32px}.hm .er:empty,.lb .er:empty{display:none}.sub{margin-top:12px}}
+@media (max-height:480px){.up #box:has(.lb){width:660px}.lb{display:grid;grid-template-columns:1fr 280px;column-gap:40px;align-items:center}.lb .logo{grid-row:1/5;width:300px!important;margin:0!important}.lb .er{grid-column:2}}
 </style></head><body>
 <main id="st"><div id="in"><div class="l" id="dm"></div><div class="l" id="lit"></div><div class="l" id="night"></div><div class="l m" id="w0"></div><div class="l m" id="w1"></div><div class="l m" id="w2"></div><div class="l m" id="w3"></div><div id="pool"></div><div class="l" id="fx"></div><div id="shs"></div><div id="ts"></div>
 <div id="num"></div></div>
@@ -263,7 +266,7 @@ const uid=load('dal-id')||(()=>{const u=[...crypto.getRandomValues(new Uint8Arra
 const at_=p=>FB.ref(db,`rooms/${p}`),put_=(p,v)=>FB.set(at_(N.c+'/'+p),v).catch(e=>console.warn(p,e.message));
 const until=f=>new Promise(y=>{const v=f();if(v||v===0)return y(v);wt.push([f,y])});
 const poke=()=>{if(hook)hook();wt=wt.filter(([f,y])=>{const v=f();if(v||v===0){y(v);return false}return true})};
-const who=s=>R&&R[s]?R[s].nm:'상대',log=i=>R&&R.g&&R.g.m&&R.g.m[i];
+const who=s=>R&&R[s]&&R[s].nm||'상대',log=i=>R&&R.g&&R.g.m&&R.g.m[i];
 const tell=v=>{if(N&&!fast)put_('live/'+N.me,v+(G.p&&G.w.me.on?100:0))};
 // 내가 고른 것: 이미 기록에 있으면 그대로 쓰고, 없으면 물어보고 적음
 async function dec(f){if(!N)return f();const i=N.i,m=log(i);if(m!==undefined&&m!==null){N.i++;return m.v}slow();const v=await f();if(N&&N.i===i){N.i++;put_('g/m/'+i,{v});put_('t',now())}return v}
@@ -273,13 +276,13 @@ const slow=()=>{if(fast){fast=false;draw()}};
 
 function dbOpen(){if(db)return true;if(!self.FB)return false;db=FB.open(DBU);
  FB.onValue(FB.ref(db,'.info/connected'),s=>{online=!!s.val();if(online&&N)here();status()});FB.onValue(FB.ref(db,'.info/serverTimeOffset'),s=>{skew=s.val()||0});return true}
-const here=()=>{const o=at_(`${N.c}/on/${N.me}`);FB.onDisconnect(o).remove();FB.set(o,true).catch(()=>{})};
+const here=()=>{const o=at_(`${N.c}/on/${N.me}`);N.on=true;FB.onDisconnect(o).remove().catch(()=>{});FB.set(o,true).catch(()=>{})};
 let stT;function status(){clearTimeout(stT);const t=!N||!R?'':!online?'다시 연결 중':N.play&&!(R.on&&R.on[N.op])?`${who(N.op)} 나감`:'';if(!t){$('net').hidden=true;return}stT=setTimeout(()=>{$('net').textContent=t;$('net').hidden=false},2500)}
-function leave(){if(N&&db)FB.remove(at_(`${N.c}/on/${N.me}`)).catch(()=>{});off.forEach(f=>f());off=[];wt=[];hook=null;N=R=null;fast=false;res=null;run++;status()}
+function leave(){off.forEach(f=>f());off=[];if(N&&db){N.on=false;FB.onDisconnect(at_(`${N.c}/on/${N.me}`)).cancel().catch(()=>{});if(!N.kick)FB.remove(at_(`${N.c}/on/${N.me}`)).catch(()=>{})}off.forEach(f=>f());off=[];wt=[];hook=null;N=R=null;fast=false;res=null;run++;status()}
 const err=t=>{const e=$('box').querySelector('.er');if(e)e.textContent=t;$('box').querySelectorAll('button').forEach(b=>b.disabled=false)};
 const busy=()=>$('box').querySelectorAll('button').forEach(b=>b.disabled=true);
 const tryNet=async(f)=>{busy();if(!dbOpen()){err('연결 준비가 안 됐어. 새로고침해줘');return null}try{return await Promise.race([f(),new Promise((_,n)=>setTimeout(()=>n(Error('t')),12000))])}catch(e){console.warn(e.message);err('연결이 안 돼. 인터넷을 확인하고 다시 눌러줘');return null}};
-const nameBox=()=>`<label for="nm">내 별명</label><input id="nm" maxlength="8" autocomplete="off" value="${esc(load('dal-nm')||'')}" placeholder="여덟 글자까지">`;
+const nameBox=(v)=>`<label for="nm">내 별명</label><input id="nm" maxlength="8" autocomplete="off" value="${esc(v)}" placeholder="여덟 글자까지">`;
 const myName=()=>{const v=$('nm').value.trim().slice(0,8);if(!v){err('별명을 적어줘');$('nm').focus();return null}save('dal-nm',v);return v};
 
 // 결과: WIN/LOSE, 마주 보는 두 얼굴, 점수. a:b는 이번 판까지 더한 점수
@@ -295,28 +298,31 @@ const LOGO='<h1 class="logo" aria-label="달밤의 암호"><img src="logo2.webp"
 // 방은 평생 하나, 점수와 두던 판은 마지막으로 둔 지 한 시간이 지나면 새로 시작
 const H1=36e5;let skew=0;const now=()=>Date.now()+skew,stale=r=>now()-(r.t||0)>H1;
 if(Date.now()-(+load('dal-st')||0)>H1){save('dal-w','');save('dal-l','')}
-const base=()=>location.pathname+location.search,link=s=>location.origin+base()+'#'+N.c+s;
-function home(win){if(win!==undefined)return soloHome(win);const s=(load('dal-seat')||'').match(/^(\d{4})([ab])$/);s?openRoom(s[1],s[2]):first()}
+// 우리 방은 하나뿐이고 자리는 둘(a 청록, b 크림). 주소를 열면 자리만 고름
+const RC='7272',base=()=>location.pathname+location.search,unseat=()=>{try{sessionStorage.removeItem('dal-sit')}catch{}},seated=()=>{try{return sessionStorage.getItem('dal-sit')}catch{return null}};
+function home(win){if(win!==undefined)return soloHome(win);lobby()}
 const isLive=()=>{const g=R&&R.g;return!!(g&&!g.end&&!(R.r&&R.r[g.n]))};
-// 맨 처음 한 번: 별명 적고 우리 방 만들기
-function first(msg){history.replaceState(null,'',base());cover(`${LOGO}${nameBox()}<div class="row"><button class="btn hot wide" id="mk">우리 방 만들기</button></div><p class="er" role="alert"></p><div class="sub"><button id="solo">혼자 연습</button></div>`,true);if(msg)err(msg);$('solo').onclick=()=>soloHome();
- $('mk').onclick=async()=>{const nm=myName();if(!nm)return;const c=await tryNet(async()=>{for(let k=0;k<12;k++){const c=String(1000+Math.random()*9000|0),r=await FB.runTransaction(at_(c),x=>x?undefined:{t:now(),a:{id:uid,nm}},{applyLocally:false});if(r.committed)return c}throw Error('full')});if(c)sit(c,'a')}}
-// 링크가 자리를 정함: a는 방 만든 사람, b는 부른 사람
-async function openRoom(c,s){cover(LOGO+'<p id="ld">들어가는 중</p><p class="er" role="alert"></p>',true);
- const r=await tryNet(async()=>(await new Promise((y,n)=>FB.onValue(at_(c),y,n,{onlyOnce:true}))).val()||'none');
- if(!r){$('ld').remove();$('box').insertAdjacentHTML('beforeend','<div class="row"><button class="btn hot" id="re">다시 해보기</button></div><div class="sub"><button id="solo">혼자 연습</button></div>');$('re').onclick=()=>openRoom(c,s);$('solo').onclick=()=>soloHome();return}
- if(r==='none'){if((load('dal-seat')||'').startsWith(c))save('dal-seat','');return first('그 방이 없어졌어. 새로 만들어줘')}
- if(!s)s=r.a.id===uid?'a':'b'; // 예전 초대 링크
- if(!r[s])return join(c,r);
- if(stale(r))await fresh(c,r).catch(e=>console.warn(e.message));
- if(await tryNet(async()=>{await FB.set(at_(`${c}/${s}/id`),uid);return 1}))sit(c,s)}
+const getRoom=()=>new Promise((y,n)=>FB.onValue(at_(RC),x=>y(x.val()),n,{onlyOnce:true}));
+let L=null; // 자리 고르는 화면에서 보고 있는 방
+const offL=()=>{if(L){L.off();L=null}};
+async function lobby(msg){leave();offL();unseat();history.replaceState(null,'',base());cover(LOGO+'<p id="ld">들어가는 중</p><p class="er" role="alert"></p>',true);
+ const v=await tryNet(async()=>{const v=await getRoom();if(v&&v.a&&v.b)return v;const o=s=>v&&v[s]||{id:'-',nm:''};await FB.update(at_(RC),{t:now(),a:o('a'),b:o('b')});return 1});if(!$('ld'))return;
+ if(!v){$('ld').remove();$('box').insertAdjacentHTML('beforeend','<div class="row"><button class="btn hot" id="re">다시 해보기</button></div><div class="sub"><button id="solo">혼자 연습</button></div>');$('re').onclick=()=>lobby();$('solo').onclick=()=>soloHome();return}
+ pickSeat(msg)}
+function pickSeat(msg){offL();cover(`<div class="lb">${LOGO}<p class="ask">어느 자리에 앉을래?</p><div class="pick">${['a','b'].map(s=>`<button data-s="${s}"><b><i class="fc"></i></b><span></span><em></em></button>`).join('')}</div><div class="sub"><button id="solo">혼자 연습</button></div><p class="er" role="alert"></p></div>`,true);if(msg)err(msg);
+ const bs=[...$('box').querySelectorAll('.pick button')];bs.forEach(b=>face(b.querySelector('.fc'),0,b.dataset.s));$('solo').onclick=()=>{offL();soloHome()};
+ L={v:null};L.off=FB.onValue(at_(RC),x=>{const v=x.val();if(!v||!v.a||!v.b||!L)return;L.v=v;for(const b of bs){const s=b.dataset.s,on=!!(v.on&&v.on[s]);b.className=on?'on':'';b.querySelector('span').textContent=v[s].nm||'빈자리';b.querySelector('em').textContent=on?'앉아 있음':'';b.setAttribute('aria-label',`${s==='a'?'청록':'크림'} 자리, ${v[s].nm||'비어 있음'}${on?', 앉아 있음':''}`)}},e=>console.warn(e.message));
+ bs.forEach(b=>b.onclick=()=>{if(!L||!L.v)return;const s=b.dataset.s,v=L.v,nm=v[s].nm;if(v.on&&v.on[s]&&v[s].id!==uid)return taken(s,nm);nm?take(s):naming(s)})}
+// 처음 앉는 자리: 이름만 적음
+function naming(s){offL();cover(`<div class="nmg"><b class="bf"><i class="fc"></i></b>${nameBox('')}<div class="row"><button class="btn" id="bk">뒤로</button><button class="btn hot" id="jn">앉기</button></div><p class="er" role="alert"></p></div>`,true);face($('box').querySelector('.fc'),0,s);$('bk').onclick=()=>pickSeat();$('jn').onclick=()=>{const nm=myName();if(nm)take(s,nm)};$('nm').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('jn').click()};$('nm').focus()}
+// 다른 기기에서 앉아 있는 자리
+function taken(s,nm){offL();cover(`<div class="nmg"><b class="bf"><i class="fc"></i></b><h1>${esc(nm||'누군가')} 자리는<br>다른 기기에서 쓰는 중</h1><p>여기 앉으면 그쪽은 자리에서 일어나게 돼</p><div class="row"><button class="btn" id="bk">뒤로</button><button class="btn hot" id="re">여기 앉기</button></div><p class="er" role="alert"></p></div>`,true);face($('box').querySelector('.fc'),0,s);$('bk').onclick=()=>pickSeat();$('re').onclick=()=>take(s)}
+async function take(s,nm){const v=await tryNet(async()=>{const v=await getRoom();if(stale(v))await fresh(RC,v).catch(e=>console.warn(e.message));await FB.update(at_(RC+'/'+s),nm?{id:uid,nm}:{id:uid});return 1});if(v)sit(RC,s)}
 const fresh=(c,r)=>FB.update(at_(c),{t:now(),r:null,rdy:null,live:null,g:r.g?{n:r.g.n,deck:0,first:0,end:1,p:mode()}:null});
-function join(c,r){cover(`${LOGO}<p>${esc(ga(r.a.nm))} 불렀어</p>${nameBox()}<div class="row"><button class="btn hot wide" id="jn">들어가기</button></div><p class="er" role="alert"></p>`,true);
- $('jn').onclick=async()=>{const nm=myName();if(!nm)return;const q=await tryNet(()=>FB.runTransaction(at_(c+'/b'),x=>x?undefined:{id:uid,nm},{applyLocally:false}));if(q)q.committed?sit(c,'b'):openRoom(c,'b')}}
-function sit(c,s){leave();N={c,me:s,op:s==='a'?'b':'a',i:0,n:0};shown='';emSeen=null;save('dal-seat',c+s);history.replaceState(null,'','#'+c+s);put_('rdy/'+s,0);
+function sit(c,s){offL();leave();N={c,me:s,op:s==='a'?'b':'a',i:0,n:0};shown='';emSeen=null;try{sessionStorage.setItem('dal-sit',s)}catch{}history.replaceState(null,'',base());put_('rdy/'+s,0);
  off.push(FB.onValue(at_(c),x=>{const v=x.val();if(!N||!v||!v.a||!v[N.me])return;R=v;
-  if(R[N.me].id!==uid){leave();cover('<h1>다른 곳에서 열렸어</h1><p>네 자리를 다른 화면에서 쓰고 있어</p><div class="row"><button class="btn hot" id="re">여기서 하기</button></div>',true);$('re').onclick=()=>openRoom(c,s);return}
-  nameOp(who(N.op));seeEmo();status();poke();table()},e=>console.warn(e.message)));here()}
+  if(R[N.me].id!==uid){const nm=who(N.me);N.kick=1;leave();unseat();cover(`<h1>자리에서 일어났어</h1><p>${esc(nm)} 자리에 다른 기기에서 앉았어</p><div class="row"><button class="btn hot" id="re">자리 고르기</button></div>`,true);$('re').onclick=()=>lobby();return}
+  if(online&&N.on&&!(v.on&&v.on[N.me]))here();nameOp(who(N.op));seeEmo();status();poke();table()},e=>console.warn(e.message)));here()}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&N&&R&&stale(R)&&!isLive())fresh(N.c,R).catch(()=>{})});
 
 // 방의 모습이 바뀔 때마다: 두는 중이면 두고, 새 판이면 시작하고, 아니면 첫 화면이나 결과 화면
@@ -333,19 +339,20 @@ function table(force){if(!N||!R)return;const g=R.g,n=g?g.n:0,live=isLive();
 function start(){if(!N||!R)return;const go=()=>{N.go=true;put_('t',now());if(isLive())table(true);else put_('rdy/'+N.me,(R.g?R.g.n:0)+1)};stale(R)&&!isLive()?fresh(N.c,R).then(()=>N&&go()).catch(go):go()}
 // 첫 화면: 제목, 두 사람의 자리(들어와 있으면 불이 켜짐), 시작하기
 function duo({me,op,here,live,a,b}){let h=$('box').querySelector('.hm');
- if(!h||$('ov').hidden){cover(`<div class="hm">${LOGO}<p class="sc"></p><div class="seats"><div class="sm on"><i></i><span></span><em>준비</em><button id="ren">바꾸기</button></div><div class="so" role="status"><i></i><span></span><em>준비</em><button id="call">부르기</button></div></div><div class="mode" role="group" aria-label="게임 고르기"><button>기본</button><button>플러스</button></div><div class="row"><button class="btn hot" id="go"></button></div><div class="sub"><button id="solo">혼자 연습</button></div><p class="er" role="alert"></p></div>`,true);h=$('box').querySelector('.hm');N.st=null;
-  $('go').onclick=start;$('call').onclick=()=>share(N.op,'달밤의 암호 한 판 하자');$('solo').onclick=()=>{leave();soloHome()};$('ren').onclick=rename;h.querySelectorAll('.mode button').forEach((b,i)=>b.onclick=()=>{if(i!==mode())put_('live/'+N.me,Math.floor(now())*2+i)})}
+ if(!h||$('ov').hidden){cover(`<div class="hm">${LOGO}<p class="sc"></p><div class="seats"><div class="sm on"><i></i><span></span><em>준비</em><button id="ren">바꾸기</button></div><div class="so" role="status"><i></i><span></span><em>준비</em><button id="call">부르기</button></div></div><div class="mode" role="group" aria-label="게임 고르기"><button>기본</button><button>플러스</button></div><div class="row"><button class="btn hot" id="go"></button></div><div class="sub"><button id="up">일어나기</button><button id="solo">혼자 연습</button></div><p class="er" role="alert"></p></div>`,true);h=$('box').querySelector('.hm');N.st=null;
+  $('go').onclick=start;$('call').onclick=()=>share(`${who(N.me)}님이 도전장을 보냈습니다`);$('solo').onclick=()=>{leave();unseat();soloHome()};$('up').onclick=()=>lobby();$('ren').onclick=rename;h.querySelectorAll('.mode button').forEach((b,i)=>b.onclick=()=>{if(i!==mode())put_('live/'+N.me,Math.floor(now())*2+i)})}
  const q=x=>h.querySelector(x),nm=who(N.op),em=(x,v)=>{q(x+' em').hidden=!v};q('.sc').textContent=a+b?`${a} : ${b}`:'';
- q('.sm span').textContent=who(N.me);q('.so span').textContent=R.b||N.me==='b'?nm:'아직 없음';q('.so').className='so'+(here?' on':'');em('.sm',me);em('.so',op);$('ren').hidden=me;$('call').hidden=here;
+ q('.sm span').textContent=who(N.me);q('.so span').textContent=R[N.op].nm||'빈자리';q('.so').className='so'+(here?' on':'');em('.sm',me);em('.so',op);$('ren').hidden=me;$('call').hidden=here;
  $('go').disabled=me;$('go').textContent=me?'기다리는 중':live?'이어하기':'시작하기';{const k=live?(R.g.p?1:0):mode();h.querySelectorAll('.mode button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===k);b.disabled=live||me})}
  if(here&&N.st===false){sfx('place',.6,1.1);ani(q('.so i'),[{scale:'1'},{scale:'2.2'},{scale:'1'}],{duration:500,easing:'ease-out'})}N.st=here}
 // 내 이름 바꾸기: 그 자리에서 고쳐 쓰면 상대 화면에도 바로 바뀜
 function rename(){const s=$('box').querySelector('.sm'),b=$('ren'),old=s.querySelector('input');
  if(old){const v=old.value.trim().slice(0,8);if(v&&v!==who(N.me)){save('dal-nm',v);put_(N.me+'/nm',v)}old.remove();s.classList.remove('ed');b.textContent='바꾸기';return}
  const i=document.createElement('input');i.maxLength=8;i.value=who(N.me);i.setAttribute('aria-label','내 별명');i.autocomplete='off';i.enterKeyHint='done';i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)rename()};s.classList.add('ed');s.insertBefore(i,b);b.textContent='저장';i.focus();i.select()}
-async function share(s,text){const url=link(s);try{if(navigator.share)await navigator.share({title:'달밤의 암호',text,url});else{await navigator.clipboard.writeText(url);err('링크를 복사했어')}}catch(e){if(e.name!=='AbortError')err(url)}}
-function enter(){const m=location.hash.match(/^#(\d{4})([ab]?)$/),go=()=>m?openRoom(m[1],m[2]):home();document.readyState!=='loading'?go():addEventListener('DOMContentLoaded',go)}
-addEventListener('hashchange',()=>{const m=location.hash.match(/^#(\d{4})([ab]?)$/);if(m&&!(N&&N.c+N.me===m[1]+m[2]))openRoom(m[1],m[2])});
+async function share(text){const url=location.origin+location.pathname;try{if(navigator.share)await navigator.share({title:'달밤의 암호',text,url});else{await navigator.clipboard.writeText(text+'\n'+url);err('복사했어. 카톡에 붙여넣어줘')}}catch(e){if(e.name!=='AbortError')err(url)}}
+// 새로고침이면 앉던 자리로 바로, 새로 열었으면 자리 고르기부터
+function enter(){const go=()=>{const s=seated();s==='a'||s==='b'?back(s):lobby()};document.readyState!=='loading'?go():addEventListener('DOMContentLoaded',go)}
+async function back(s){cover(LOGO+'<p id="ld">들어가는 중</p><p class="er" role="alert"></p>',true);const v=await tryNet(async()=>await getRoom()||1);if(v&&v[s]&&v[s].id===uid)take(s);else lobby()}
 
 async function netPlay(){const id=++run,gone=()=>id!==run||!N,g0=R.g,my=N.me;res=null;hook=null;wt=[];N.i=0;N.done=null;N.play=true;fast=g0.p?!!g0.m:!!(g0.row&&g0.row.a&&g0.row.b);if(coachEnd)coachEnd();document.querySelectorAll('.sm_').forEach(e=>e.remove());await ready;if(gone())return;unpad();calmDown();shut(!fast);
  G=g0.p?newPlus(Object.values(g0.deck)):newGame(Object.values(g0.deck));G.fd=true;for(const b of TN)delete b.dataset.k;const all=[...G.deck],G0=G,opn=()=>who(N.op);
