@@ -120,6 +120,36 @@ body:not(.x) #st:not(.deal) #msg{display:block;width:400px}body:not(.x) #st:not(
 #st .duo .so:not(.on) #call .fc{opacity:.36}
 #st .duo .so:not(.on) #call b::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font:400 44px/1 sans-serif;color:#fdeccb;text-shadow:0 2px 5px #2b1030;pointer-events:none}
 #st .duo .so:not(.on) #call .dot{display:none}
+
+/* Approved landscape menu proportions and tile controls. */
+#st .up #box:has(.hm),#st .up #box:has(.lb){width:min(92%,960px)}
+#st .up .hm,#st .up .lb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:center;justify-items:center}
+#st .up .lb{grid-template-rows:auto auto auto auto}
+#st .up .duo{grid-template-rows:auto auto auto auto auto;row-gap:0}
+#st #box .hm .logo,#st #box .lb .logo,#st #box .duo .logo{grid-column:1;grid-row:1/-1!important;width:min(320px,100%)!important;margin:0!important;align-self:center}
+#st .lb .pick{width:min(340px,100%);gap:14px}
+#st .lb .pick b{width:86px;height:114.67px}
+#st .lb .pick button{padding:18px 6px 12px}
+#st #box .lb .ask{font-size:22px;margin:0 0 12px}
+#st .duo .opt .jk{width:50px;height:82px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0}
+#st .duo .jk .jflip{position:relative;display:block;width:44px;height:66px;flex:none}
+#st .duo .jk .jt{width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s;opacity:1!important}
+#st .duo .jk .jf{transform:perspective(700px) rotateY(180deg)}
+#st .duo .jk .jb{transform:perspective(700px) rotateY(0)}
+#st .duo .jk[aria-checked=true] .jf{transform:perspective(700px) rotateY(0)}
+#st .duo .jk[aria-checked=true] .jb{transform:perspective(700px) rotateY(-180deg)}
+#st .duo .jk[aria-checked=false]::after{display:none}
+#st .duo .jk .jstate{font:16px/1 'Do Hyeon',sans-serif;color:#fde8b4}
+#st .duo .jk .jstate::after{content:"OFF"}
+#st .duo .jk[aria-checked=true] .jstate::after{content:"ON"}
+#previewModal{position:absolute;inset:0;z-index:1000;background:#2c0c15cf;display:grid;place-items:center;text-align:center}
+#previewModal[hidden]{display:none}
+#previewModal h1{font-size:30px;margin:0 0 18px}
+#previewModal .pick{width:390px;max-width:100%;gap:14px}
+#previewModal .pick button{padding:12px 8px}
+#previewModal .pick b{width:86px;height:114.67px}
+#previewModal .back{background:none;color:#fde8b4;text-decoration:underline;margin-top:18px;min-height:44px}
+@media(prefers-reduced-motion:reduce){#st .duo .jk .jt{transition:none}}
 </style></head><body>
 <main id="st"><div id="in"><div class="l" id="dm"></div><div class="l" id="lit"></div><div class="l" id="night"></div><div class="l m" id="w0"></div><div class="l m" id="w1"></div><div class="l m" id="w2"></div><div class="l m" id="w3"></div><div id="pool"></div><div class="l" id="fx"></div><div id="shs"></div><div id="ts"></div>
 <div id="num"></div></div>
@@ -138,7 +168,7 @@ const ani=(e,k,o)=>calm||fast?null:e.animate(k,o);
 
 // 화면 맞추기: 작은 폰을 세로로 들 때만 판을 눕힘. 태블릿은 눕히지 않음
 function fit(){const v=window.visualViewport,w=v?v.width:innerWidth,h=v?v.height:innerHeight,rot=h>w,a=rot?h:w,b=rot?w:h;
- W=Math.round(Math.max(844,Math.min(900,390*a/b)));H=Math.round(Math.max(390,Math.min(640,W*b/a)));const k=Math.min(a/W,b/H),s=$('st').style,x=(a-W*k)/2,y=(b-H*k)/2;
+ W=Math.max(844,390*a/b);H=W*b/a;const k=Math.min(a/W,b/H),s=$('st').style,x=(a-W*k)/2,y=(b-H*k)/2;
  s.width=W+'px';s.height=H+'px';s.transform=rot?`translate(${w-y}px,${x}px) rotate(90deg) scale(${k})`:`translate(${x}px,${y}px) scale(${k})`;if(G){if(G.sc)scatter();draw()}}
 
 // 소리
@@ -202,7 +232,7 @@ function draw(){const{me,op,deck}=G;{const u=new Set([...me,...op,...deck,...G.h
  if(G.sc)for(const t of deck){const q=G.sc.get(t.id);put(t,q.x,q.y,G.sw,{r:q.r,z:5})}
  else for(const c of[0,1]){if(G.p){const d=deck,x=PX(0);if(c){$('c1').textContent='';break}for(const t of G.dl)put(t,x,mid-pw*.75-4,pw,{hide:true});d.forEach((t,i)=>{const q=Math.min(d.length-1-i,3);put(t,x,mid-pw*.75-4-(3-q)*2,pw,{z:i,hide:q>2,flat:q>0&&i<d.length-3})});const e=$('c0');e.style.left=x+pw/2-30+'px';e.style.textAlign='center';e.style.top=mid+pw*.75+8+'px';e.textContent=d.length?d.length+'개':'없음';continue}const d=deck.filter(t=>t.c===c);d.forEach((t,i)=>{const q=Math.min(d.length-1-i,3);put(t,PX(c),mid-pw*.75-4-(3-q)*2,pw,{z:i,hide:q>2,flat:q>0&&i<d.length-3})});const e=$('c'+c);e.style.left=PX(c)+pw/2-30+'px';e.style.textAlign='center';e.style.top=mid+pw*.75+8+'px';e.textContent=d.length?d.length+'개':'없음'}
  const ro=rowOf(op,6),rm=rowOf(me,6);G.rm=rm;
- op.forEach((t,i)=>G.sc&&N?put(t,W/2+(i-op.length/2)*(G.sw*.8+6)+3,-G.sw*.62,G.sw*.8,{z:4}):put(t,ro.x(i),E-2+(t.rev?ro.f[i]<1?.75*ro.w*(1-ro.f[i])+3:17:0),ro.w*ro.f[i],{up:t.rev||G.open,z:30+i,lift:G.sel===t.id?-12:0}));
+ op.forEach((t,i)=>put(t,ro.x(i),E-2+(t.rev?ro.f[i]<1?.75*ro.w*(1-ro.f[i])+3:17:0),ro.w*ro.f[i],{up:t.rev||G.open,z:30+i,lift:G.sel===t.id?-12:0}));
  me.forEach((t,i)=>put(t,rm.x(i)+(G.prev==null?0:i>=G.prev?rm.g*.42:-rm.g*.42),H-E-1.5*rm.w-(t.rev?rm.f[i]<1?3-.75*rm.w*(1-rm.f[i]):16:0),rm.w*rm.f[i],{up:!G.fd,out:t.rev,z:30+i,lift:G.sel===t.id?12:t.pend?24:0}));
  G.hold.forEach((t,i)=>G.drag&&G.can&&G.can.drag===t.id?put(t,G.drag.x-rm.w/2,G.drag.y-rm.w*.75,rm.w,{up:true,z:90,lift:14,drag:true}):put(t,W-206+i*60,mid-39,52,{up:true,z:60,lift:8}));if(G.dop)put(G.dop,W-206,mid-39,52,{z:60,lift:8,up:G.dop.rev});
  $('st').classList.toggle('mine',G.turn!=='op');$('to').classList.toggle('on',G.turn==='op');$('tm').classList.toggle('on',G.turn==='me');{const fw=FW(),st=$('st').style;st.setProperty('--fw',CW()+'px');st.setProperty('--mg',MG()+'px');$('to').style.top=edge()+big()*.75-2-CW()*.6667+'px';$('tm').style.top=H-edge()-big()*.75-CW()*.6667-16+'px';for(const[k,h]of[['m',me],['o',op]])st.setProperty('--e'+k,Math.max(1.12,Math.min(1.5,((W-rowOf(h,6).tot)/2+4)/fw)))
@@ -217,11 +247,11 @@ function pad(t){const p=$('pad');p.className=(G.p?'n'+t.c:t.c?'':'dk')+(G.j?' wj
 const unpad=()=>{$('wl').hidden=true;$('pad').style.display='none';$('msg').style.opacity=1};
 
 // 쏟아 놓기: 아무 데나, 기울어지게, 서로 닿지 않게
-function scatter(){const x0=MG(),x1=W-MG(),y0=N?40:10,y1=H-edge()-1.5*big()-14;let sw=Math.min(46+(H-390)*.11,64);
+function scatter(){const x0=MG(),x1=W-MG(),y0=edge()+1.5*big()+12,y1=H-edge()-1.5*big()-12;const all=[...G.deck,...G.me,...G.op];let sw=Math.min(46+(H-390)*.11,64);
  const pts=(q,m)=>{const a=q.r*Math.PI/180,c=Math.cos(a),s=Math.sin(a),w=q.w/2+m,h=q.w*.75+m;return[[-w,-h],[w,-h],[w,h],[-w,h]].map(([x,y])=>[q.cx+x*c-y*s,q.cy+x*s+y*c])};
  const hit=(A,B)=>{for(const P of[A,B])for(let i=0;i<2;i++){const nx=P[i+1][1]-P[i][1],ny=P[i][0]-P[i+1][0],a=A.map(p=>p[0]*nx+p[1]*ny),b=B.map(p=>p[0]*nx+p[1]*ny);if(Math.max(...a)<Math.min(...b)||Math.max(...b)<Math.min(...a))return false}return true};
- for(let tr=0;;tr++){if(tr%6===5)sw*=.95;const P=[],Q=[];let bad=false;for(let i=0;i<G.deck.length&&!bad;i++){let n=0;for(;n<700;n++){const q={w:sw,cx:x0+Math.random()*(x1-x0),cy:y0+Math.random()*(y1-y0),r:Math.random()*80-40},a=pts(q,2.5);if(a.some(p=>p[0]<x0||p[0]>x1||p[1]<y0||p[1]>y1)||P.some(b=>hit(a,b)))continue;P.push(a);Q.push(q);break}bad=n===700}
-  if(!bad){G.sw=sw;G.sc=new Map(G.deck.map((t,i)=>[t.id,{x:Q[i].cx-sw/2,y:Q[i].cy-sw*.75,r:Q[i].r}]));return}}}
+ for(let tr=0;;tr++){if(tr%6===5)sw*=.95;const P=[],Q=[];let bad=false;for(let i=0;i<all.length&&!bad;i++){let n=0;for(;n<700;n++){const q={w:sw,cx:x0+Math.random()*(x1-x0),cy:y0+Math.random()*(y1-y0),r:Math.random()*80-40},a=pts(q,2.5);if(a.some(p=>p[0]<x0||p[0]>x1||p[1]<y0||p[1]>y1)||P.some(b=>hit(a,b)))continue;P.push(a);Q.push(q);break}bad=n===700}
+  if(!bad){G.sw=sw;G.sc=new Map(all.map((t,i)=>[t.id,{x:Q[i].cx-sw/2,y:Q[i].cy-sw*.75,r:Q[i].r}]));return}}}
 
 // 찍는 순간과 결과
 const pool=c=>{$('pool').className=c},num=on=>$('num').classList.toggle('on',on);
@@ -339,14 +369,14 @@ const H1=36e5;let skew=0;const now=()=>Date.now()+skew,stale=r=>now()-(r.t||0)>H
 for(const k of['w','l','wp','lp','st'])save('dal-'+k,'');
 // 우리 방은 하나뿐이고 자리는 둘(a 청록, b 크림). 주소를 열면 자리만 고름
 const RC='7272',base=()=>location.pathname+location.search,unseat=()=>{try{sessionStorage.removeItem('dal-sit')}catch{}},seated=()=>{try{return sessionStorage.getItem('dal-sit')}catch{return null}};
-function home(win){$('aiHome').hidden=true;if(win!==undefined)return soloHome(win);lobby()}
+function home(win){$('aiHome').hidden=true;if(win!==undefined){result(win,null,null,'컴퓨터');$('go').onclick=play;$('bk').onclick=()=>previewLobby(previewSide);return}previewLobby(previewSide)}
 const isLive=()=>{const g=R&&R.g;return!!(g&&!g.end&&!(R.r&&R.r[g.n]))};
 const getRoom=()=>new Promise((y,n)=>FB.onValue(at_(RC),x=>y(x.val()),n,{onlyOnce:true}));
 let L=null; // 자리 고르는 화면에서 보고 있는 방
 const offL=()=>{if(L){L.off();L=null}};
 async function lobby(msg){leave();offL();unseat();history.replaceState(null,'',base());cover(LOGO+'<p id="ld">들어가는 중</p><p class="er" role="alert"></p>',true);
  const v=await tryNet(async()=>{const v=await getRoom();if(v&&v.a&&v.b)return v;const o=s=>v&&v[s]||{id:'-',nm:''};await FB.update(at_(RC),{t:now(),a:o('a'),b:o('b')});return 1});if(!$('ld'))return;
- if(!v){$('ld').remove();$('box').insertAdjacentHTML('beforeend','<div class="row"><button class="btn hot" id="re">다시 해보기</button></div><div class="sub"><button id="solo">AI 대전</button></div>');$('re').onclick=()=>lobby();$('solo').onclick=play;return}
+ if(!v){$('ld').remove();$('box').insertAdjacentHTML('beforeend','<div class="row"><button class="btn hot" id="re">다시 해보기</button></div><div class="sub"><button id="solo">혼자하기</button></div>');$('re').onclick=()=>lobby();$('solo').onclick=play;return}
  pickSeat(msg)}
 function pickSeat(msg){offL();cover(`<div class="lb">${LOGO}<p class="ask">자리 선택</p><div class="pick">${['a','b'].map(s=>`<button data-s="${s}"><b><i class="fc"></i></b><span></span></button>`).join('')}</div><div id="inlineName" hidden></div><p class="er" role="alert"></p></div><small class="ver">9</small>`,true);if(msg)err(msg);
  const bs=[...$('box').querySelectorAll('.pick button')];bs.forEach(b=>face(b.querySelector('.fc'),0,b.dataset.s));
@@ -378,7 +408,7 @@ function table(force){if(!N||!R)return;const g=R.g,n=g?g.n:0,live=isLive();
 function start(){if(!N||!R)return;const go=()=>{N.go=true;put_('t',now());if(isLive())table(true);else put_('rdy/'+N.me,(R.g?R.g.n:0)+1)};stale(R)&&!isLive()?fresh(N.c,R).then(()=>N&&go()).catch(go):go()}
 // 첫 화면: 제목, 두 사람의 자리(들어와 있으면 불이 켜짐), 시작하기
 function duo({me,op,here,live,a,b}){let h=$('box').querySelector('.hm');
- if(!h||$('ov').hidden){cover(`<div class="hm duo"><button id="up" aria-label="처음 화면">‹</button>${LOGO}<div class="seats"><div class="sm on"><b><i class="fc"></i></b><button id="ren"><i class="dot"></i><span></span></button><em>준비 완료</em></div><p class="sc"></p><div class="so"><button id="call" aria-label="상대방 부르기"><b><i class="fc"></i></b><span class="opname"><i class="dot"></i><span></span></span></button><em>준비 완료</em></div></div>${optUI(0,0,true)}<div class="row"><button class="btn hot" id="go"></button></div><div class="row airow"><button class="btn" id="solo">AI 대전</button></div><p class="er" role="alert"></p></div>`,true);h=$('box').querySelector('.hm');N.st=null;face(h.querySelector('.sm .fc'),0,N.me);face(h.querySelector('.so .fc'),0,N.op);bg(h.querySelector('.jk .jt'),12);
+ if(!h||$('ov').hidden){cover(`<div class="hm duo"><button id="up" aria-label="처음 화면">‹</button>${LOGO}<div class="seats"><div class="sm on"><b><i class="fc"></i></b><button id="ren"><i class="dot"></i><span></span></button><em>준비 완료</em></div><p class="sc"></p><div class="so"><button id="call" aria-label="상대방 부르기"><b><i class="fc"></i></b><span class="opname"><i class="dot"></i><span></span></span></button><em>준비 완료</em></div></div>${optUI(0,0,true)}<div class="row"><button class="btn hot" id="go"></button></div><div class="row airow"><button class="btn" id="solo">AI 대전</button></div><p class="er" role="alert"></p></div>`,true);h=$('box').querySelector('.hm');N.st=null;face(h.querySelector('.sm .fc'),0,N.me);face(h.querySelector('.so .fc'),0,N.op);bg(h.querySelector('.jk .jf'),12);bg(h.querySelector('.jk .jb'),26);
   $('go').onclick=()=>{const rd=R.rdy||{};if(!isLive()&&N.go&&rd[N.me]===(R.g?R.g.n:0)+1){N.go=false;put_('rdy/'+N.me,0)}else start()};$('call').onclick=()=>share(`${who(N.me)}님이 도전장을 보냈습니다`);$('solo').onclick=()=>{const row=$('solo').parentElement;row.innerHTML='<div class="aidiff" role="group" aria-label="AI 난이도">'+['쉬움','보통','어려움'].map(v=>`<button class="btn">${v}</button>`).join('')+'</div>';row.querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=opt();level=b.textContent;save('dal-lv',level);save('dal-md',o.p);save('dal-jk'+o.p,o.j);leave();unseat();play()})};$('up').onclick=()=>lobby();$('ren').onclick=rename;h.querySelectorAll('.mode button').forEach((b,i)=>b.onclick=()=>{if(i!==opt().p)setOpt(i,jkDef(i))});h.querySelector('.jk').onclick=()=>{const o=opt();setOpt(o.p,o.j?0:1)}}
  const q=x=>h.querySelector(x),nm=who(N.op),em=(x,v)=>{q(x+' em').hidden=!v};q('.sc').textContent=a+b?`${a} : ${b}`:'VS';
  if(q('.sm span'))q('.sm span').textContent=who(N.me);q('.opname span').textContent=R[N.op].nm||'빈자리';q('.so').className='so'+(here?' on':'');em('.sm',me);em('.so',op);$('ren').disabled=me;
@@ -444,7 +474,7 @@ const SCR={0:['#5fa09b','#062025'],1:['#fffaf0','#a5684c'],p0:['#03040c','#9094b
 // live 값: 만지는 타일 번호. 부적돌을 켜 두었으면 100을 더함. 첫 화면에서는 고른 모드(시각*2+모드)
 const ld=v=>v==null||v>1e6?{id:-1,on:false}:v>=99?{id:v-100,on:true}:{id:v,on:false};
 const jkDef=p=>{const v=load('dal-jk'+p);return v===null?(p?0:1):+v},opt=()=>{const m=Math.max(0,...Object.values(R&&R.live||{}).filter(v=>v>1e6)),g=R&&R.g;return m?{p:m%2,j:Math.floor(m/2)%2}:g?{p:g.p?1:0,j:g.j===undefined?(g.p?0:1):+g.j}:{p:0,j:1}};
-const MOON='<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="#ffc862" d="M16.8 3.200A9.600 9.600 0 1 0 21 15.600A7.600 7.600 0 0 1 16.800 3.200Z"/></svg>',optUI=(p,j,tile=false)=>`<div class="opt"><div class="mode m1" role="group" aria-label="게임 고르기">${['기본','플러스'].map((x,i)=>`<button aria-pressed="${i===p}">${x}</button>`).join('')}</div><button class="jk" aria-label="조커" role="switch" aria-checked="${!!j}">${tile?'<i class="jt"></i>':MOON+'<span>조커</span><i></i>'}</button></div>`;
+const MOON='<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="#ffc862" d="M16.8 3.200A9.600 9.600 0 1 0 21 15.600A7.600 7.600 0 0 1 16.800 3.200Z"/></svg>',optUI=(p,j,tile=false)=>`<div class="opt"><div class="mode m1" role="group" aria-label="게임 고르기">${['기본','플러스'].map((x,i)=>`<button aria-pressed="${i===p}">${x}</button>`).join('')}</div><button class="jk" aria-label="조커" role="switch" aria-checked="${!!j}">${tile?'<span class="jflip"><i class="jt jf"></i><i class="jt jb"></i></span><span class="jstate" aria-hidden="true"></span>':MOON+'<span>조커</span><i></i>'}</button></div>`;
 // 규칙이 바뀌면 둘 다 준비가 풀림
 const setOpt=(p,j)=>{save('dal-jk'+p,j);N.go=false;FB.update(at_(N.c),{['live/'+N.me]:Math.floor(now())*4+p+j*2,'rdy/a':0,'rdy/b':0}).catch(e=>console.warn(e.message))};
 const wEl=m=>$(m?'wm':'wo');
@@ -531,9 +561,12 @@ let emSeen=null;function seeEmo(){const x=N&&R&&R.g&&R.g.e&&R.g.e[N.op],t=x?x.t:
 for(let k=1;k<7;k++){const b=document.createElement('button');b.innerHTML='<i></i>';b.setAttribute('aria-label',EM[k]);b.onclick=()=>sendEmo(k);$('ems').append(b)}
 $('tm').onclick=()=>emOpen($('ems').hidden);addEventListener('pointerdown',e=>{if(!$('ems').hidden&&!e.target.closest('#ems,#tm'))emOpen(false)},true);
 const sl=()=>{$('snd').innerHTML=`<svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="#fdeccb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#fdeccb" d="M7.500 19.500L15 18.500L24.500 10.500L25.500 37.500L15.500 30L8 29.500Z"/>${snd?'<path d="M32 18.500Q36 24 32.300 30M37.500 13Q44.500 24 38 35.500"/>':'<path d="M33 19.500L42.500 29.500M42.300 19L33 30"/>'}</svg>`;$('snd').setAttribute('aria-label',snd?'소리 켜짐':'소리 꺼짐');$('snd').setAttribute('aria-pressed',snd)};$('snd').onclick=()=>{snd=!snd;save('dal-snd',snd?1:0);sl()};sl();
-function previewConfirm(){cover('<div role="dialog" aria-modal="true" aria-label="대전 종료"><h1 style="font-size:30px">대전을 그만할까요?</h1><div class="row"><button class="btn" id="bk">홈으로</button><button class="btn hot" id="go">계속하기</button></div></div>');$('go').onclick=()=>shut();$('bk').onclick=()=>{cover('<h1 style="font-size:30px">홈으로 이동</h1><div class="row"><button class="btn hot" id="go">시안 다시 보기</button></div>');$('go').onclick=()=>{shut();previewConfirm()}}}
-function previewSeat(){N=null;R=null;$('aiHome').hidden=true;cover('<div class="lb">'+LOGO+'<p class="ask">자리 선택</p><div class="pick">'+['a','b'].map(v=>'<button data-s="'+v+'"><b><i class="fc"></i></b><span>'+ (v==='a'?'윤권':'상대')+'</span></button>').join('')+'</div><div id="inlineName" hidden></div><p class="er" role="alert"></p></div><small class="ver">9</small>',true);$('box').querySelectorAll('.pick button').forEach(b=>{face(b.querySelector('.fc'),0,b.dataset.s);b.onclick=()=>previewLobby(b.dataset.s)})}
-function previewLobby(side='a'){N={me:side,op:side==='a'?'b':'a'};R={a:{nm:'윤권'},b:{nm:'상대'}};let p=0,j=1,waiting=false;const previewOnline=new URLSearchParams(location.search).get('online')==='1';cover('',true);const render=()=>{duo({me:waiting,op:false,here:previewOnline,live:false,a:0,b:0});const h=$('box');if(!previewOnline){h.querySelector('.opname span').textContent='초대하기';$('call').setAttribute('aria-label','상대방 초대하기')}else{$('call').setAttribute('aria-label','상대방')}h.querySelectorAll('.mode button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===p);b.onclick=()=>{p=i;j=i?0:1;render()}});const k=h.querySelector('.jk');k.setAttribute('aria-checked',!!j);k.onclick=()=>{j=1-j;render()};$('up').onclick=previewSeat;$('go').onclick=()=>{waiting=!waiting;render()};$('call').onclick=()=>{if(!previewOnline)share('달밤의 암호에 초대합니다')};$('ren').onclick=()=>{};if($('solo'))$('solo').onclick=()=>{const row=$('solo').parentElement;row.innerHTML='<div class="aidiff" role="group" aria-label="AI 난이도">'+['쉬움','보통','어려움'].map(v=>'<button class="btn">'+v+'</button>').join('')+'</div>';row.querySelectorAll('button').forEach(b=>b.onclick=()=>{N=R=null;$('aiHome').hidden=false;shut();previewConfirm()})}};render()}
-$('aiHome').onclick=previewConfirm;G=newGame();G.me=G.deck.splice(0,5).sort((a,b)=>val(a)-val(b));G.op=G.deck.splice(0,5).sort((a,b)=>val(a)-val(b));faces();fit();draw();addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);const screen=new URLSearchParams(location.search).get('screen');if(screen==='seat')previewSeat();else if(screen==='lobby')previewLobby();else previewConfirm();
+let previewSide='a';
+const modal=document.createElement('div');modal.id='previewModal';modal.hidden=true;$('st').append(modal);
+function previewConfirm(){modal.innerHTML='<div role="dialog" aria-modal="true" aria-label="대전 종료"><h1>대전을 그만할까요?</h1><div class="row"><button class="btn" id="exitYes">홈으로</button><button class="btn hot" id="exitNo">계속하기</button></div></div>';modal.hidden=false;$('exitNo').onclick=()=>modal.hidden=true;$('exitYes').onclick=()=>{const q=new URL(location.href);q.searchParams.set('screen','lobby');q.searchParams.set('side',previewSide);location.href=q.href}}
+function previewSeat(){modal.hidden=true;N=null;R=null;$('aiHome').hidden=true;cover('<div class="lb">'+LOGO+'<p class="ask">자리 선택</p><div class="pick">'+['a','b'].map(v=>'<button data-s="'+v+'"><b><i class="fc"></i></b><span>'+ (v==='a'?'윤권':'상대')+'</span></button>').join('')+'</div><div id="inlineName" hidden></div><p class="er" role="alert"></p></div><small class="ver">9</small>',true);$('box').querySelectorAll('.pick button').forEach(b=>{face(b.querySelector('.fc'),0,b.dataset.s);b.onclick=()=>previewLobby(b.dataset.s)})}
+function previewDifficulty(p,j){modal.innerHTML='<div role="dialog" aria-modal="true" aria-label="난이도 선택"><h1>난이도 선택</h1><div class="pick">'+['쉬움','보통','어려움'].map((v,i)=>'<button data-level="'+v+'" data-face="'+[1,0,2][i]+'"><b><i class="fc"></i></b><span>'+v+'</span></button>').join('')+'</div><button class="back" id="difficultyBack">돌아가기</button></div>';modal.hidden=false;$('difficultyBack').onclick=()=>modal.hidden=true;modal.querySelectorAll('[data-level]').forEach(b=>{face(b.querySelector('.fc'),+b.dataset.face,previewSide);b.onclick=()=>{level=b.dataset.level;save('dal-lv',level);save('dal-md',p);save('dal-jk'+p,j);modal.hidden=true;N=R=null;play()}})}
+function previewLobby(side='a'){previewSide=side;modal.hidden=true;$('aiHome').hidden=true;N={me:side,op:side==='a'?'b':'a'};R={a:{nm:'윤권'},b:{nm:'상대'}};let p=+(load('dal-md')==='1'),j=jkDef(p),waiting=false;const previewOnline=new URLSearchParams(location.search).get('online')==='1';cover('',true);const render=()=>{duo({me:waiting,op:false,here:previewOnline,live:false,a:0,b:0});const h=$('box');if(!previewOnline){h.querySelector('.opname span').textContent='초대하기';$('call').setAttribute('aria-label','상대방 초대하기')}else{$('call').setAttribute('aria-label','상대방')}h.querySelectorAll('.mode button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===p);b.onclick=()=>{if(i!==p){p=i;j=jkDef(i);save('dal-md',p);render()}}});const k=h.querySelector('.jk');k.setAttribute('aria-checked',!!j);k.onclick=()=>{j=1-j;save('dal-jk'+p,j);k.setAttribute('aria-checked',!!j)};$('up').onclick=previewSeat;$('go').onclick=()=>{waiting=!waiting;render()};$('call').onclick=()=>{if(!previewOnline)share('달밤의 암호에 초대합니다')};$('ren').onclick=()=>{};$('solo').onclick=()=>previewDifficulty(p,j)};render()}
+$('aiHome').onclick=previewConfirm;G=newGame();faces();fit();draw();addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);const params=new URLSearchParams(location.search),screen=params.get('screen');previewSide=params.get('side')==='b'?'b':'a';if(screen==='seat'||!screen)previewSeat();else if(screen==='lobby')previewLobby(previewSide);else if(screen==='play'){save('dal-md',params.get('mode')==='plus'?1:0);play()}else previewSeat();
 }
 </script></body></html>
