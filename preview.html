@@ -247,18 +247,11 @@ function pad(t){const p=$('pad');p.className=(G.p?'n'+t.c:t.c?'':'dk')+(G.j?' wj
 const unpad=()=>{$('wl').hidden=true;$('pad').style.display='none';$('msg').style.opacity=1};
 
 // 쏟아 놓기: 아무 데나, 기울어지게, 서로 닿지 않게
-function scatter(){const x0=Math.max(68,MG()-10),x1=W-x0,maxW=Math.min(56+(H-390)*.11,72),y0=Math.max(44,maxW*.67+5),y1=H-edge()-1.5*big()-14;
- const all=[...G.deck,...G.me,...G.op],n=all.length,aw=x1-x0,ah=y1-y0,pad=1.5;
- if(!n){G.sc=new Map;return}
+function scatter(){const x0=MG(),x1=W-MG(),y0=44,y1=H-edge()-1.5*big()-14;const all=[...G.deck,...G.me,...G.op];let sw=Math.min(46+(H-390)*.11,64);
  const pts=(q,m)=>{const a=q.r*Math.PI/180,c=Math.cos(a),s=Math.sin(a),w=q.w/2+m,h=q.w*.75+m;return[[-w,-h],[w,-h],[w,h],[-w,h]].map(([x,y])=>[q.cx+x*c-y*s,q.cy+x*s+y*c])};
  const hit=(A,B)=>{for(const P of[A,B])for(let i=0;i<2;i++){const nx=P[i+1][1]-P[i][1],ny=P[i][0]-P[i+1][0],a=A.map(p=>p[0]*nx+p[1]*ny),b=B.map(p=>p[0]*nx+p[1]*ny);if(Math.max(...a)<Math.min(...b)||Math.max(...b)<Math.min(...a))return false}return true};
- let best=null;for(let rows=1;rows<=Math.min(6,n);rows++){for(let tr=0;tr<12;tr++){const bands=Array.from({length:rows},(_,k)=>Array.from({length:Math.floor(n/rows)+(k<n%rows?1:0)},()=>{const r=Math.random()*28-14,a=r*Math.PI/180,c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a));return{r,ux:c+1.5*s,uy:s+1.5*c,m:2*pad*(c+s)+1}}));const sizes=bands.map(row=>({ux:row.reduce((v,t)=>v+t.ux,0),mx:row.reduce((v,t)=>v+t.m,0),uy:Math.max(...row.map(t=>t.uy)),my:Math.max(...row.map(t=>t.m))}));const w=Math.min(maxW,...sizes.map(t=>(aw-t.mx)/t.ux),(ah-sizes.reduce((v,t)=>v+t.my,0))/sizes.reduce((v,t)=>v+t.uy,0));if(w>0&&(!best||w>best.w+.01))best={w,bands,sizes}}}
- const {w,bands,sizes}=best,used=sizes.reduce((v,t)=>v+t.uy*w+t.my,0),yg=(ah-used)/(bands.length+1),Q=[];let y=y0+yg;
- bands.forEach((row,k)=>{const h=sizes[k].uy*w+sizes[k].my,used=sizes[k].ux*w+sizes[k].mx,xg=(aw-used)/(row.length+1);let x=x0+xg;row.forEach(t=>{const b=t.ux*w+t.m;Q.push({w,cx:x+b/2,cy:y+h/2,r:t.r});x+=b+xg});y+=h+yg});
- let P=Q.map(t=>pts(t,pad));for(let pass=0;pass<6;pass++)for(let i=0;i<Q.length;i++){const t=Q[i],q={...t,cx:t.cx+(Math.random()-.5)*w*.7,cy:t.cy+(Math.random()-.5)*w*.7,r:Math.max(-23,Math.min(23,t.r+(Math.random()-.5)*12))},a=pts(q,pad);if(a.some(p=>p[0]<x0||p[0]>x1||p[1]<y0||p[1]>y1)||P.some((b,j)=>i!==j&&hit(a,b)))continue;Q[i]=q;P[i]=a}
- for(let i=Q.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[Q[i],Q[j]]=[Q[j],Q[i]]}
- G.sw=w;G.sc=new Map(all.map((t,i)=>[t.id,{x:Q[i].cx-w/2,y:Q[i].cy-w*.75,r:Q[i].r}]))
-}
+ for(let tr=0;;tr++){if(tr%6===5)sw*=.95;const P=[],Q=[];let bad=false;for(let i=0;i<all.length&&!bad;i++){let n=0;for(;n<700;n++){const q={w:sw,cx:x0+Math.random()*(x1-x0),cy:y0+Math.random()*(y1-y0),r:Math.random()*80-40},a=pts(q,2.5);if(a.some(p=>p[0]<x0||p[0]>x1||p[1]<y0||p[1]>y1)||P.some(b=>hit(a,b)))continue;P.push(a);Q.push(q);break}bad=n===700}
+  if(!bad){G.sw=sw;G.sc=new Map(all.map((t,i)=>[t.id,{x:Q[i].cx-sw/2,y:Q[i].cy-sw*.75,r:Q[i].r}]));return}}}
 
 // 찍는 순간과 결과
 const pool=c=>{$('pool').className=c},num=on=>$('num').classList.toggle('on',on);
